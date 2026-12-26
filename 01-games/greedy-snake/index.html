@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Greedy Snake</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#30243c;--paper:#fff8de;--pink:#ff806c}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(#dacaa1 1px,transparent 1.3px) center/16px 16px,#fff0c5;color:var(--ink);font:bold 16px 'Courier New',monospace}
+main{width:min(92vw,100vh,780px);padding:24px 0}
+header,.bar,footer,button,.stat{display:flex;align-items:center;justify-content:space-between}
+header{margin-bottom:18px;gap:8px}
+h1{font:1000 clamp(24px,6.7vw,56px)/1 'Arial Black',Arial,sans-serif;letter-spacing:-.055em;margin:0;text-transform:uppercase;color:#ff865f;-webkit-text-stroke:.095em var(--ink);paint-order:stroke fill;text-shadow:0 .08em var(--ink);transform:rotate(-2deg)}
+button,.cabinet,kbd{background:var(--paper);border:3px solid var(--ink);border-radius:12px;box-shadow:0 4px var(--ink);color:inherit}
+button{cursor:pointer;font:inherit;justify-content:center;width:44px;height:42px;padding:0;touch-action:manipulation}
+button:hover{background:#ffdf79}
+button:active{transform:translateY(3px);box-shadow:0 1px}
+button:focus-visible{outline:4px solid #437dc3}
+nav{display:flex;gap:9px}
+svg{width:22px;fill:currentColor}
+.cabinet{padding:0 2% 2%;border:4px solid;border-radius:20px;box-shadow:0 7px var(--ink);background:#fff8df}
+.bar{padding:14px 4px;font-size:clamp(13px,3vw,19px)}
+.stat{gap:8px}
+b{font-size:1.35em}
+.stat svg{width:1.4em}
+.field{position:relative;border:3px solid;border-radius:9px;overflow:hidden;background:#afe1b2}
+canvas{display:block;width:100%;touch-action:none;image-rendering:pixelated}
+#action{position:absolute;bottom:12%;left:50%;translate:-50% 0;width:max-content;padding:0 1.2em;height:2.6em;font-size:clamp(14px,3vw,20px);background:#ffcf55;gap:10px}
+#action:hover{background:#ffe48c}
+#message{position:absolute;top:15%;width:100%;text-align:center;font-size:clamp(18px,4vw,32px);text-shadow:1px 2px var(--paper)}
+footer{margin:24px 2px 0;gap:12px;font-size:clamp(12px,2vw,16px)}
+kbd{display:inline-block;padding:3px 6px;border-width:2px;border-radius:5px;box-shadow:0 2px}
+[hidden],.mobile{display:none}
+@media(pointer:coarse),(max-width:610px){.desktop{display:none}.mobile{display:block}nav button{width:35px;height:35px}footer{justify-content:center;text-align:center}.bar{padding:10px 0}.stat{gap:4px}}
+</style>
+<main>
+<header><h1>Greedy Snake</h1><nav>
+<button id="sound" aria-label="Mute sound"><svg viewBox="0 0 24 24"><path d="M2 9h5l6-5v16l-6-5H2Z"/><path id="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
+<button id="pause" aria-label="Play"><svg viewBox="0 0 24 24"><path id="icon" d="M6 3v18l14-9Z"/></svg></button>
+</nav></header>
+<section class="cabinet">
+<div class="bar"><span class="stat"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path fill="#ff6759" d="M12 7C1 2 1 17 7 21h10C23 17 23 2 12 7Z"/><path fill="#7dce62" d="M12 7Q12 1 19 2Q18 7 12 7Z"/></svg>SCORE <b id="score">000</b></span>
+<span class="stat"><svg viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" fill="#ffc43d" d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/></svg>BEST <b id="best">000</b></span></div>
+<div class="field"><canvas width="960" height="640" aria-label="Snake game. Eat apples and avoid your tail."></canvas>
+<div id="message" role="status"></div><button id="action">▶ PLAY</button></div>
+</section>
+<footer><span class="desktop"><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> Move</span><span class="mobile">Swipe to steer · Tap Ⅱ to pause</span><span class="desktop">Eat apples. Avoid your tail.</span><span class="desktop"><kbd>Space</kbd> Pause</span></footer>
+</main>
+<script src="snake.js"></script>
+<script src="game.js"></script>
+</html>
+
